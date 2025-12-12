@@ -30,17 +30,19 @@ function routes(fastify: FastifyInstance, connection: DatabaseConnection) {
   fastify.post('/todos', async (request: FastifyRequest, reply: FastifyReply) => {
 
     try {
-      const { title, description, priority, date
+      const { title, description, priority, tag, date
       } = request.body as {
         title: string,
         description: string,
         priority: string,
-        date: Date,
+        tag: string,
+        date: Date
       };
       const inputTodo = {
         title,
         description,
         priority,
+        tag,
         date
       }
       const { todoId } = await createTodo.execute(inputTodo);

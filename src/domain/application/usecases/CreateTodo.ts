@@ -10,6 +10,7 @@ class CreateTodo {
       input.title,
       input.description,
       input.priority,
+      input.tag,
       input.date
     );
 
@@ -28,6 +29,7 @@ type Input = {
   title: string;
   description: string;
   priority: string;
+  tag: string;
   date: Date;
 }
 

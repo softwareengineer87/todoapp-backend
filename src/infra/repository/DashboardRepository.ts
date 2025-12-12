@@ -13,10 +13,10 @@ class DashboardRepositoryDatabase implements DashboardRepository {
 
   async createTodo(todo: Todo): Promise<void> {
     await this.connection.query(`INSERT INTO todos 
-      (todo_id, title, description, priority, completed, date)
-      VALUES($1, $2, $3, $4, $5, $6)`,
+      (todo_id, title, description, priority, completed, tag, date)
+      VALUES($1, $2, $3, $4, $5, $6, $7)`,
       [todo.todoId, todo.title, todo.description,
-      todo.priority, todo.completed, todo.date]);
+      todo.priority, todo.completed, todo.tag, todo.date]);
   }
 
   async getTodoById(todoId: string): Promise<Todo> {
@@ -29,6 +29,7 @@ class DashboardRepositoryDatabase implements DashboardRepository {
       todo.description,
       todo.priority,
       todo.completed,
+      todo.tag,
       todo.date
     );
   }

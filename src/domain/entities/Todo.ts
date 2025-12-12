@@ -7,6 +7,7 @@ class Todo {
   description: string;
   priority: string;
   completed: boolean;
+  tag: string;
   date: Date;
 
   constructor(
@@ -15,17 +16,21 @@ class Todo {
     description: string,
     priority: string,
     completed: boolean,
+    tag: string,
     date: Date
   ) {
 
-    if (title === '') {
-      throw new Error('O titulo é obrigratório.');
+    if (title === undefined) {
+      throw new Error('O titulo é obrigatório.');
     }
-    if (description === '') {
-      throw new Error('A descrição é obrigratória.');
+    if (description === undefined) {
+      throw new Error('A descrição é obrigatória.');
     }
-    if (priority === '') {
-      throw new Error('A prioridade é obrigratória.');
+    if (priority === undefined) {
+      throw new Error('A prioridade é obrigatória.');
+    }
+    if (date === undefined) {
+      throw new Error('A data é obrigatória.');
     }
 
     this.todoId = todoId;
@@ -33,6 +38,7 @@ class Todo {
     this.description = description;
     this.priority = priority;
     this.completed = completed;
+    this.tag = tag;
     this.date = date;
   }
 
@@ -40,6 +46,7 @@ class Todo {
     title: string,
     description: string,
     priority: string,
+    tag: string,
     date: Date
   ) {
     const todoId = uuidv4();
@@ -50,6 +57,7 @@ class Todo {
       description,
       priority,
       completed,
+      tag,
       date
     );
   }
@@ -58,12 +66,13 @@ class Todo {
     this.completed = !this.completed;
   }
 
+  checkExpiration() {
+    const now = new Date().getTime();
+    const isExpiration = this.date.getTime() < now;
+    return isExpiration;
+  }
+
 }
 
 export { Todo }
 
-export type Priority = {
-  low: string;
-  medium: string;
-  high: string;
-}
